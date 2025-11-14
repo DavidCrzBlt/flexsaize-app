@@ -5,3 +5,5 @@ venv/
 env/
 media/
 *.log
+.env
+/temp_prod_transformers

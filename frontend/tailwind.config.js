@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brandBlue: "#2596be",
+        brandGreen: "#71c059",
+      },
+    },
   },
   plugins: [],
 }

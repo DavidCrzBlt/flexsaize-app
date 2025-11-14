@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom'; // ¡Importante!
 import { API_URL } from '../constants/api.js';
 import { defaultJsonMetadata } from '../constants/metadata.js';
+import Header from '../components/Header.jsx';
 
 // Este componente es BÁSICAMENTE la mitad de tu App.jsx original
 export default function UploadPage() {
@@ -84,77 +85,78 @@ export default function UploadPage() {
     return (
         // Copiamos y pegamos TODO el JSX de <div className="min-h-screen...">
         // PERO SÓLO la columna izquierda (el <form>)
-        <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center p-8 font-sans">
-            <div className="w-full max-w-3xl"> {/* Lo hice de una sola columna (max-w-3xl) */}
+        <div className="w-full max-w-3xl"> {/* Lo hice de una sola columna (max-w-3xl) */}
 
-                <h1 className="text-5xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+            
+
+            {/* --- Columna Izquierda: Formulario --- */}
+            <form onSubmit={handleSubmit} className="bg-gray-800 p-8 rounded-2xl shadow-2xl space-y-8">
+                {/* <h1 className="text-5xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
                     FlexSaize Uploader
-                </h1>
+                </h1> */}
+                <Header />
 
-                {/* --- Columna Izquierda: Formulario --- */}
-                <form onSubmit={handleSubmit} className="bg-gray-800 p-8 rounded-2xl shadow-2xl space-y-8">
-
-                    <div className="space-y-3">
-                        <label htmlFor="file-upload" className="text-2xl font-semibold text-gray-100">
-                            1. Selecciona tus imágenes
-                        </label>
-                        <p className="text-gray-400">
-                            Sube todos los archivos (logo.png, etc.)
-                        </p>
-                        <input
-                            type="file"
-                            id="file-upload"
-                            multiple
-                            onChange={handleFileChange}
-                            className="block w-full text-sm text-gray-400
+                <div className="space-y-3">
+                    <label htmlFor="file-upload" className="text-2xl font-semibold text-gray-100">
+                        1. Selecciona tus imágenes
+                    </label>
+                    <p className="text-gray-400">
+                        Sube todos los archivos (logo.png, etc.)
+                    </p>
+                    <input
+                        type="file"
+                        id="file-upload"
+                        multiple
+                        onChange={handleFileChange}
+                        className="block w-full text-sm text-gray-400
                 file:mr-4 file:py-3 file:px-6
                 file:rounded-lg file:border-0
                 file:text-sm file:font-semibold
                 file:bg-purple-600 file:text-purple-50
                 hover:file:bg-purple-700
                 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                        />
-                    </div>
+                    />
+                </div>
 
-                    <div className="space-y-3">
-                        <label htmlFor="metadata-json" className="text-2xl font-semibold text-gray-100">
-                            2. Pega la metadata (JSON)
-                        </label>
-                        <p className="text-gray-400">
-                            Asegúrate que <code className="bg-gray-700 px-1.5 py-0.5 rounded-md text-purple-300">filename</code> coincida.
-                        </p>
-                        <textarea
-                            id="metadata-json"
-                            rows={15}
-                            value={metadata}
-                            onChange={handleMetadataChange}
-                            className="w-full p-4 bg-gray-900 border-2 border-gray-700 rounded-lg text-gray-200 font-mono text-sm
+                <div className="space-y-3">
+                    <label htmlFor="metadata-json" className="text-2xl font-semibold text-gray-100">
+                        2. Pega la metadata (JSON)
+                    </label>
+                    <p className="text-gray-400">
+                        Asegúrate que <code className="bg-gray-700 px-1.5 py-0.5 rounded-md text-purple-300">filename</code> coincida.
+                    </p>
+                    <textarea
+                        id="metadata-json"
+                        rows={15}
+                        value={metadata}
+                        onChange={handleMetadataChange}
+                        className="w-full p-4 bg-gray-900 border-2 border-gray-700 rounded-lg text-gray-200 font-mono text-sm
                 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                            spellCheck="false"
-                        />
-                    </div>
+                        spellCheck="false"
+                    />
+                </div>
 
-                    <div>
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className={`w-full py-4 px-8 text-xl font-bold rounded-lg transition-all duration-300
+                <div>
+                    <button
+                        type="submit"
+                        disabled={isLoading}
+                        className={`w-full py-4 px-8 text-xl font-bold rounded-lg transition-all duration-300
                 ${isLoading
-                                    ? 'bg-gray-600 cursor-wait'
-                                    : 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300 shadow-lg'
-                                }`}
-                        >
-                            {isLoading ? 'Procesando...' : 'Generar Resultado'}
-                        </button>
-                    </div>
+                                ? 'bg-gray-600 cursor-wait'
+                                : 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300 shadow-lg'
+                            }`}
+                    >
+                        {isLoading ? 'Procesando...' : 'Generar Resultado'}
+                    </button>
+                </div>
 
-                    {statusMessage && (
-                        <div className={`p-4 rounded-lg text-center font-medium ${isError ? 'bg-red-800 text-red-100' : 'bg-green-800 text-green-100'}`}>
-                            {statusMessage}
-                        </div>
-                    )}
-                </form>
-            </div>
+                {statusMessage && (
+                    <div className={`p-4 rounded-lg text-center font-medium ${isError ? 'bg-red-800 text-red-100' : 'bg-green-800 text-green-100'}`}>
+                        {statusMessage}
+                    </div>
+                )}
+            </form>
         </div>
+
     );
 }
